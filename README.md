@@ -1,11 +1,11 @@
 # Fast Five · PC Port
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-v1.0.0-blue" alt="Release: v1.0.0">
+  <a href="https://github.com/Adriansyah101/FastFive-PC-Port/releases/latest"><img src="https://img.shields.io/github/v/release/Adriansyah101/FastFive-PC-Port" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Adriansyah101/FastFive-PC-Port" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue" alt="Platforms: Windows, Linux">
   <img src="https://img.shields.io/badge/CPU-x86%20(Intel%20%2F%20AMD)-blue" alt="CPU: x86 (Intel or AMD)">
-  <a href="https://github.com/Adriansyah101/FastFive-PC-Port/issues"><img src="https://img.shields.io/github/issues/Adriansyah101/FastFive-PC-Port" alt="Issues"></a>
+  <a href="https://github.com/Adriansyah101/FastFive-PC-Port/releases"><img src="https://img.shields.io/github/downloads/Adriansyah101/FastFive-PC-Port/total" alt="Downloads"></a>
 </p>
 
 <p align="center">
