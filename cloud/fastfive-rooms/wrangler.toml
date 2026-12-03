@@ -1,0 +1,14 @@
+name = "fastfive-rooms"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fastfive-rooms"
+database_id = "7664cc56-5ad7-4971-acd2-596a7acdb861"
+
+[vars]
+ROOM_TTL_MS = "45000"
+
+[triggers]
+crons = ["*/15 * * * *"]

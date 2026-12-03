@@ -1,0 +1,300 @@
+Fast Five PC Port V1.0.0 - what has been fixed and added
+====================================================================
+
+Original game:  Fast Five for Mac, version 1.0.0
+Executable:     FastFive.app/Contents/MacOS/FastFive
+Size:           12,180,528 bytes
+SHA-1:          bfe44cf1f724ff1db7c9dc8f438b14b3bab7fb67
+
+Every key below is in savegame/FastFive.ini, which the port writes on its first start. Edit it
+while the game is closed, or use the Video Menu and GamePatch pages. Delete it to get the
+defaults back. An environment variable FASTFIVE_<KEY> overrides a key for one run.
+
+A blank or missing key takes the port's default. Only ORIGINAL_MAC_EXPERIENCE=1 (the Mac preset)
+gives the Mac's values. "Notes item N" is an entry in docs/NOTES.md, in the source.
+
+
+SETTINGS IN THE GAME
+--------------------
+
+Two pages of the main menu's Options change keys while the game runs:
+
+  Video Menu   GPU (name only), Anti-Aliasing (MSAA), Texture Filter (ANISOTROPIC_FILTERING),
+               Frame Rate (FRAME_RATE) and VSync (SWAP_INTERVAL), under the game's own two rows.
+  GamePatch    Original Mac (ORIGINAL_MAC_EXPERIENCE), High FPS + Physics Fix
+               (HIGH_FPS_PHYSICS), No Fake Shift (NO_FAKE_SHIFT), Hide Online Menus
+               (HIDE_ONLINE_MENUS), Background Throttle (BACKGROUND_THROTTLE), Shader Cache
+               (SHADER_CACHE), Speedometer (SPEEDOMETER) and Pad Controls
+               (MODERN_PAD_CONTROLS). Default resets every row.
+
+A change applies at once and is saved. The other keys are in the file only. Accept with a new
+resolution or full-screen mode reloads the menu (about 1 s) and opens Options.
+
+Keys: Up/Down (row), Left/Right (value), Enter (Video Menu: Accept; GamePatch: next value),
+Delete (default), Backspace or Esc (back). Pad: d-pad or stick, A, Y (default), B (back).
+A key set by a FASTFIVE_<KEY> variable shows (Env) and is locked.
+
+The game keeps its own options (resolution, full screen, sound, controls) in
+savegame/profile1.sav, as on the Mac.
+
+
+PORT BUGS (caused by running the Mac game on PC)
+------------------------------------------------
+
+Always on, with no key, under the Mac preset too.
+
+Thread stacks   The game ended about 12 s in with no message. Its ad code takes 80 KB of stack in
+                one step, and Windows grows a stack one page at a time. Each thread's 2 MB stack
+                is now committed at the start. (notes item 4)
+
+Web pages       Answering YES to the debrief's "More games" question stopped the game. The port
+                skips the web page, and the game goes on. (notes item 7)
+
+Shaders         NVIDIA and Mesa drivers rejected the game's shaders, so nothing was drawn. The
+                port cleans their text. (notes item 5)
+
+hw.machine      The game stopped at start-up on Linux. The port answers the machine name it asks
+                for. (notes item 6)
+
+Minimizing      A minimized game went on running. It now pauses. (notes item 44)
+
+Volume keys     Windows only. Volume, mute, media and browser keys go to Windows, never to the
+                game. (notes item 47)
+
+Full screen     Windows only. Full screen is a borderless window one pixel taller than the
+                monitor, so Windows can show its volume display over the game. (notes item 54)
+
+Display mode    The game always opened in full screen at the desktop's resolution. It now opens
+                with the resolution and mode set in the Video Menu. Going from a window to full
+                screen now fills the screen. Alt+Enter changes the mode too; the game saves it
+                when it closes. (notes item 55)
+
+
+VANILLA BUGS (the Mac game does the same; changed by the port)
+---------------------------------------------------------------
+
+Key taps        No key; on under the Mac preset too. In a drag race a quick tap of shift-up went
+                from 1st to 6th, because the game lost the key's release. The port holds the
+                release for one frame. (notes item 8)
+
+NO_FAKE_SHIFT   On by default. The Mac game plays a gear-change sound and jolts the car every
+                6-7 s in top gear. 1 = no fake shift and no jolt. The rev limiter plays with
+                nitro, on downhills steeper than 4 %, and after more than 0.25 s in the air.
+                0 = the game's own sound. 0 under the Mac preset. (notes item 23)
+
+HIDE_ONLINE_MENUS
+                On by default. 1 hides More games! and Gameloft LIVE! in the main menu, which only
+                say "No Internet connection". 0 = both shown. 0 under the Mac preset.
+                (notes item 52)
+
+
+HIGH-FPS SUPPORT
+----------------
+
+HIGH_FPS_PHYSICS
+                On by default. Removes the 30 fps limit. These parts were written for 30 fps and
+                keep their speed at any rate:
+                - physics: jumps, wheels, steering, wall hits, springs, traction control;
+                - timing: gear changes, slow motion, the replay, engine sound, particles, skid
+                  marks, the drift score, the AI's steering;
+                - the race camera;
+                - the cars' wheels in the career's closing cutscene.
+                0 = the game's own 30. 0 under the Mac preset. The old name FPS_UNLOCK still
+                works. (notes items 14-31, 52)
+
+FRAME_RATE      60 by default. Frames a second, 30 to 240; 0 = the monitor's rate. Needs
+                HIGH_FPS_PHYSICS; without it the game stays at 30 and the Video Menu shows
+                30 FPS (Locked). The game holds 30 under the Mac preset.
+                (notes items 31, 52)
+
+SWAP_INTERVAL   Blank by default: vsync off. 1 = each frame also waits for the monitor; 0 = off.
+                The default under the Mac preset. (notes item 52)
+
+
+PC ENHANCEMENTS
+---------------
+
+GPU_PROFILE     auto by default: detects integrated graphics or a graphics card (discrete) at each
+                start, for MSAA=auto and ANISOTROPIC_FILTERING=auto. integrated or discrete =
+                use that one. As set under the Mac preset. (notes item 49)
+
+MSAA            auto by default: 2 on integrated graphics, 4 on a graphics card. Anti-aliasing of
+                the 3D scene: 0, 2, 4 or 8, up to the GPU's limit. 0 under the Mac preset.
+                (notes items 33, 49)
+
+ANISOTROPIC_FILTERING
+                auto by default: 4 on integrated graphics, 16 on a graphics card. Sharpens roads
+                and walls at a distance: 2, 4, 8 or 16, up to the GPU's limit. 0 = off. 0 under
+                the Mac preset. (notes items 33, 49)
+
+DPI_AWARE       1 by default, Windows only. Draws at the screen's real pixels at any display
+                scale. 0 = Windows enlarges and blurs the window. As set under the Mac preset.
+                (notes item 34)
+
+FAST_PVRTC      1 by default. Textures unpacked on several cores: 13.1 s -> 0.92 s on the way to a
+                race, 350 ms -> 52 ms to the main menu. (notes item 9)
+
+FAST_LOAD       1 by default. No 60 Hz wait on load screens: race load 3.95 s -> 2.70 s.
+                (notes item 10)
+
+STATIC_VBO      1 by default. Models that never change stay in the graphics card's memory.
+                (notes item 11)
+
+STREAM_VBO      1 by default. Vertices drawn from the game's memory go through a GPU buffer. An
+                uncapped race went from 219-220 to 267-280 fps. (notes item 12)
+
+FAST_FTELL, FAST_FSEEK
+                1 by default, Windows only. Faster file positions and seeks. (notes item 13)
+
+FAST_MEMMOVE    1 by default. Overlapping memory copies with SSE2. (notes item 13)
+
+FILE_MISS_CACHE 1 by default. Remembers missing files: 5161 -> 1658 failed opens to the main
+                menu. (notes item 45)
+
+SHADER_CACHE    1 by default. Keeps compiled shaders in savegame/shadercache.bin. The file starts
+                over after a driver update and may be deleted. (notes items 48, 52)
+
+PRECISE_WAIT    1 by default. The frame pacer sleeps on a high-resolution timer: 19.3% -> 15.0% of
+                a core in the main menu. 0 = spin. (notes item 43)
+
+The speed-ups above (FAST_PVRTC to PRECISE_WAIT) change no picture and no rule, so they stay on
+under the Mac preset.
+
+SCREEN_WIDTH, SCREEN_HEIGHT
+                Blank by default (1280 x 720): the window's size before the game sets its own.
+
+NO_AUDIO        0 by default. 1 = no sound.
+
+AUDIO_FRAMES    Blank by default (256). Frames per sound slice, 32-4096.
+
+NO_INTRO        0 by default. 1 skips the logo movie. 0 under the Mac preset.
+
+SHOW_CURSOR     0 by default. 1 keeps the system's arrow visible. 0 under the Mac preset.
+
+BACKGROUND_THROTTLE, BACKGROUND_FPS, MINIMIZED_FPS
+                1, 30 and 10 by default. Without the focus the game draws at most BACKGROUND_FPS
+                frames a second; minimized, at most MINIMIZED_FPS, not shown.
+                BACKGROUND_THROTTLE=0 = the full rate always; 0 under the Mac preset.
+                (notes item 44)
+
+Pad intro skip  No key. A gamepad button skips the logo movie. Off under the Mac preset.
+
+SPEEDOMETER     1 by default: the speed in km/h and the gear (R, N, 1-6) at the bottom-right of
+                the screen while you drive in a race. 2 = mph. 0 = off, as on the Mac. Hidden
+                before GO, in the pause menu and after the finish. In a drag race only the speed
+                is added, as the game shows the gear itself. 0 under the Mac preset.
+                (notes item 58)
+
+MODERN_PAD_CONTROLS
+                1 by default. In a race: RT/R2 gas, LT/L2 brake, A/Cross nitro, X/Square gear
+                down, B/Circle gear up, Y/Triangle camera, LB/L1 look back (held), RB/R1 Rewind,
+                left stick or d-pad steering, Start pause. In a Rewind: LB/L1 back in time, RB/R1
+                forward, A/Cross or a new press of RT/R2 = drive on. In the menus: d-pad or left
+                stick = next button (the pointer glides there in 0.12 s), right stick = pointer,
+                A/Cross = click, B/Circle = back. 0 = the game's own pad layout (Options >
+                Controls) and no pad in the menus. 0 under the Mac preset.
+                (notes item 59)
+
+
+ORIGINAL_MAC_EXPERIENCE=1 - what stays on and what goes off
+-----------------------------------------------------------
+
+This setting overrides FastFive.ini and FASTFIVE_ environment variables. The log names each key
+it overrode.
+
+Goes off (the Mac's value)
+    HIGH_FPS_PHYSICS=0, FRAME_RATE and SWAP_INTERVAL at their defaults (the game holds 30),
+    NO_FAKE_SHIFT=0, HIDE_ONLINE_MENUS=0, SPEEDOMETER=0, MODERN_PAD_CONTROLS=0, MSAA=0,
+    ANISOTROPIC_FILTERING=0, NO_INTRO=0, SHOW_CURSOR=0, BACKGROUND_THROTTLE=0, MULTIPLAYER=0,
+    MULTIPLAYER_CASH=0, the pad's intro skip, and the port's rows in the Video Menu (all five)
+    and GamePatch (all but Original Mac). The main menu shows More games! and Gameloft LIVE!,
+    and Online and LAN Racing say "No Internet connection".
+
+Stays on
+    FAST_FTELL, FAST_FSEEK, FAST_MEMMOVE, STATIC_VBO, STREAM_VBO, FAST_PVRTC, FAST_LOAD,
+    PRECISE_WAIT, FILE_MISS_CACHE, SHADER_CACHE, and every fix with no key above, except the
+    pad's intro skip.
+
+Left as set
+    SCREEN_WIDTH, SCREEN_HEIGHT, DPI_AWARE, GPU_PROFILE (logged only), NO_AUDIO, AUDIO_FRAMES,
+    LOG, SPIKE_MS, BACKGROUND_FPS, MINIMIZED_FPS, LOBBY_URL, PLAYER_NAME.
+
+
+KNOWN ISSUES
+------------
+
+- A car scraping a wall keeps more speed at high frame rates. 0.3 s after the hit in the test
+  race: 53-57 km/h at 30 fps, 66 at 60, 73-74 at 120, 76-78 uncapped. (notes item 38)
+- One frame of about 0.12 s while the main menu loads, behind the load screen: the game's own
+  texture uploads. (notes items 9, 40, 45)
+- The game's own glGetError calls take about 3.5% of the main thread and glMapBuffer 0.6% under
+  NVIDIA's threaded optimization.
+- The settings pages are in the main menu only, not in the race's pause menu.
+- Gameloft's servers are gone: More games! and Gameloft LIVE! report no connection.
+- Two players both behind symmetric NAT cannot connect online; there is no relay.
+- On BACK to the Lobbies page the LAN and Multiplayer menus fade for about 0.3 s.
+
+
+MULTIPLAYER
+-----------
+
+MULTIPLAYER     1 (default) = on. 0 = no LAN or Online play and no multiplayer traffic. 0 under
+                the Mac preset. (notes item 53)
+
+                LAN Racing: the game's own local-network mode. Both PCs must be on the same
+                network and allow the game through the firewall.
+
+                Online Racing: the Lobbies page. It lists open public rooms and refreshes every
+                10 s. Click a room, then Join. Create Lobby makes a Public Room, or a Private
+                Room with a 6-character code. No port forwarding is needed.
+
+                A room holds as many players as the race setup's Slots (2 to 10). BACK returns to
+                the Lobbies page. Closing the game while you host closes the room. If the host
+                crashes, the room is removed from the list 45 s after its last heartbeat.
+
+                After an Online race the results page leads back to the room: the host to the race
+                setup, the guests to the next race once the host creates it. If the room is
+                closed, the Lobbies page opens. A LAN race returns to LAN Racing. (notes item 57)
+
+MULTIPLAYER_CASH
+                1 (default) = the host and the guests earn money in LAN and Online races: the
+                race's points plus 10000, 6000 or 4000 for 1st, 2nd or 3rd place (a quarter of
+                that in a drag race). It is saved at the finish. 0 = no money, as on the Mac. 0
+                under the Mac preset. (notes item 56)
+
+LOBBY_URL       The rooms server. Blank = the default,
+                https://fastfive-rooms.adriansyah101.workers.dev. To run your own, see
+                cloud/fastfive-rooms in the source.
+
+PLAYER_NAME     Your name for other players: up to 16 letters, digits, spaces, - and _ (default
+                Player). Also set on the Lobbies page with Name.
+
+Lobbies page keys: Up/Down (rooms and buttons), Enter or pad A (join or press), Esc, Backspace or
+pad B (back one step), Delete or pad Y (refresh). With a pad, Left/Right pick a code character and
+A adds the next one.
+
+If a router changes the port for every address (symmetric NAT), the status says
+NAT punch timeout - symmetric CGNAT detected.
+
+
+THE LOG AND YOUR PRIVACY
+------------------------
+
+LOG             1 by default. cache/FastFive.log records the settings, graphics card, driver,
+                display modes and pad names. Your folders appear in it as %USERPROFILE% ($HOME on
+                Linux), %EXE% and %APP%. After a crash, cache/FastFive.dmp holds registers and
+                stacks, with those folders, your environment values and the computer's name
+                blanked. It is still raw memory. Both files stay on this computer until you send
+                them. 0 = no log and no dump. (notes item 35)
+
+SPIKE_MS        0 by default (off). A number of ms: each longer frame is logged, at most 10 lines
+                a second. For bug reports about stutter. (notes item 46)
+
+Dev builds only: GL_TRACE, INPUT_TRACE, FOPEN_TRACE and VBO_TRACE in [Diagnostics].
+
+Multiplayer uses the local network, a STUN server (stun.l.google.com or stun.cloudflare.com),
+the LOBBY_URL server and the room's players. MULTIPLAYER=0 turns all of that off.
+
+At start, release builds send one HTTPS request to GitHub (api.github.com) to check for a newer
+release. It carries the port's name and version and nothing about you, your computer or your
+saves. GitHub sees your IP address, as any website does.
